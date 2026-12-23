@@ -38,6 +38,16 @@ Por pasta:
 Os notebooks são registros dos experimentos: os caminhos apontam para o Drive usado na época
 e alguns foram salvos com erro. Ajuste os caminhos antes de rodar.
 
+## Como a velocidade real foi obtida
+
+Para obter a velocidade real da água, foi marcada uma distância de 1 metro junto à superfície e outra
+de 1 metro na parte superior do canal, usadas como escala e para corrigir a perspectiva da câmera.
+Um objeto flutuante foi solto no canal e o tempo para percorrer 1 metro foi medido (v = 1 m / t).
+
+A média dessas medidas manuais (0,027 m/s), dividida pela velocidade que o PIV obteve em cada vídeo,
+gerou um ganho de correção por vídeo (`resultados/velocidades_e_ganho.xlsx`). Os rótulos corrigidos
+são usados para treinar a VelocityNet.
+
 ## Estrutura
 
 | Pasta | Conteúdo |
@@ -64,6 +74,8 @@ A associação entre método e arquivo foi feita pelo nome do arquivo.
 
 ## Limitações conhecidas
 
+- A média do `dados/labels.csv` é 0,014 m/s e a dos resultados da VelocityNet é 0,044 m/s, contra
+  0,027 m/s da medida manual. Rótulos e resultados parecem ser de versões diferentes.
 - Os rótulos da VelocityNet vêm do PIV multiplicado por um ganho de calibração por vídeo.
   A concordância entre os dois não é uma validação independente.
 - RAFT e RAFT-GMA ficam cerca de 20 vezes abaixo dos demais; vale revisar escala e intervalo entre quadros.
