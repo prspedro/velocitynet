@@ -138,12 +138,28 @@ Próximos passos:
 
 | Método | Arquivo | m/s |
 |---|---|---|
+| **Velocidade real (medida manual)** | `velocidades_e_ganho.xlsx` | **0,027** |
 | OpenPIV | `resultados_piv_videos1.csv` | 0,045 |
 | VelocityNet | `resultados_velocidade_net.csv` | 0,044 |
 | RAFT | `resultados_raft_videos.csv` | 0,0023 |
 | RAFT-GMA | `resultados_raftgma_videos.csv` | 0,0019 |
 
 A associação entre método e arquivo foi feita pelo nome do arquivo.
+
+### Velocidade real por vídeo (m/s)
+
+| Vídeo (hora) | Real (manual) | OpenPIV | VelocityNet |
+|---|---|---|---|
+| 165538 | 0,032 | 0,050 | 0,052 |
+| 165943 | 0,028 | 0,042 | 0,042 |
+| 170338 | 0,027 | 0,043 | 0,042 |
+| 170453 | 0,026 | 0,050 | 0,049 |
+| 170647 | 0,023 | 0,041 | 0,040 |
+| 170851 | sem medida | 0,045 | 0,044 |
+| 170928 | 0,026 | 0,042 | 0,042 |
+| **Média** | **0,027** | **0,045** | **0,044** |
+
+Nestes arquivos, OpenPIV e VelocityNet ficam acima da velocidade real (cerca de 65% e 64% na média).
 
 ## Limitações conhecidas
 
