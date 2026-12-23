@@ -112,6 +112,26 @@ Este trabalho é uma **prova de conceito**. Foram feitas poucas medidas manuais,
 uma única campanha (03/01/2026), portanto o modelo não deve ser usado em outros locais sem novo treino
 e validação.
 
+### Limite de faixa de velocidade e aumento de dados
+
+O modelo só conhece as velocidades que viu no treino. Na VelocityNet isso é literal: a saída passa por
+uma função sigmoide e é convertida usando o mínimo e o máximo dos rótulos (cerca de 0,003 a 0,062 m/s no
+`dados/labels.csv`), então ela **não consegue responder fora dessa faixa**. Um canal mais rápido, como
+depois de uma chuva forte, seria subestimado.
+
+Por isso é interessante fazer *data augmentation* para cobrir várias faixas de velocidade:
+
+| Transformação | Efeito no rótulo |
+|---|---|
+| Usar quadros separados por um intervalo maior ou menor (k vezes) | velocidade × k |
+| Ampliar ou reduzir as imagens do par por um fator s, mantendo a mesma escala em pixels por metro | velocidade × s |
+| Deslocar artificialmente a água de um quadro para simular o movimento (dados sintéticos) | velocidade definida pelo deslocamento aplicado |
+| Espelhar, mudar brilho, contraste, ruído ou desfoque | não muda (melhora a robustez) |
+
+O mínimo e o máximo usados na normalização precisam ser recalculados com os dados aumentados. Os dados
+artificiais ajudam, mas não substituem medidas reais em outras velocidades, que continuam necessárias
+para validar o modelo.
+
 Próximos passos:
 
 - medir em mais canais, com larguras, profundidades e velocidades diferentes;
