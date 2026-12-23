@@ -48,6 +48,35 @@ A média dessas medidas manuais (0,027 m/s), dividida pela velocidade que o PIV 
 gerou um ganho de correção por vídeo (`resultados/velocidades_e_ganho.xlsx`). Os rótulos corrigidos
 são usados para treinar a VelocityNet.
 
+## Por que treinar um modelo em vez de usar só o OpenPIV
+
+- **Uso direto:** depois de treinada, a rede recebe dois quadros e devolve a velocidade, sem ajustar
+  janela de interrogação, área de busca ou limiar de sinal/ruído.
+- **Calibração embutida:** a correção das medidas manuais já está nos rótulos, sem aplicar um ganho
+  para cada vídeo novo.
+- **Cenas difíceis:** com pouca textura na água, o PIV pode descartar muitos vetores. A rede pode
+  aprender outros padrões visuais, mas sempre devolve um valor, mesmo quando ele não é confiável.
+- **Evolução:** pode ser retreinada com medidas de outros canais e câmeras.
+
+São vantagens esperadas, ainda não demonstradas neste projeto. Como os rótulos vêm do próprio OpenPIV,
+superar o PIV exige validar com medidas independentes. O OpenPIV continua sendo a opção mais simples
+quando não há dados de treino do local.
+
+## Estado do projeto: protótipo
+
+Este trabalho é uma **prova de conceito**. Foram feitas poucas medidas manuais, em um único canal e em
+uma única campanha (03/01/2026), portanto o modelo não deve ser usado em outros locais sem novo treino
+e validação.
+
+Próximos passos:
+
+- medir em mais canais, com larguras, profundidades e velocidades diferentes;
+- filmar de outros ângulos, alturas e distâncias da câmera;
+- variar iluminação, reflexo, turbidez e material flutuante;
+- repetir as medidas manuais várias vezes e, se possível, comparar com um instrumento de referência
+  (molinete ou ADV);
+- separar vídeos inteiros, ou um canal inteiro, apenas para teste.
+
 ## Estrutura
 
 | Pasta | Conteúdo |
