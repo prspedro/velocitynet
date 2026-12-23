@@ -68,3 +68,13 @@ A associação entre método e arquivo foi feita pelo nome do arquivo.
   A concordância entre os dois não é uma validação independente.
 - RAFT e RAFT-GMA ficam cerca de 20 vezes abaixo dos demais; vale revisar escala e intervalo entre quadros.
 - Medidas de campo anotadas em 03/01/2026 (17 h): altura 176 cm, largura 625 cm.
+
+## Licença e autoria
+
+© 2026 Pedro Rodrigues Soares. O trabalho de autoria própria deste repositório está sob a licença
+[Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.pt-br).
+Você pode usar, copiar e adaptar, **desde que dê o crédito ao autor**, indique a licença e informe se fez mudanças.
+
+Como citar: *Pedro Rodrigues Soares, "velocitynet", https://github.com/prspedro/velocitynet, CC BY 4.0.*
+
+Redes e bibliotecas de terceiros usadas nos experimentos mantêm as próprias licenças.
