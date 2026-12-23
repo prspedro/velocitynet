@@ -18,6 +18,26 @@ cd dados
 python ../scripts/modelos/velocitynet.py
 ```
 
+## Quando usar os notebooks e quando usar os scripts
+
+| Você quer | Use |
+|---|---|
+| Treinar a VelocityNet ou estimar a velocidade dos vídeos | `scripts/` (fluxo principal, versão mais recente) |
+| Rodar no Colab, com GPU, vendo gráficos a cada passo | `notebooks/` |
+| Comparar com RAFT, RAFT-GMA, GMFlow, VideoFlow ou a U-Net | `notebooks/` (a maioria só existe neles) |
+
+Por pasta:
+
+| Pasta de `notebooks/` | Quando usar |
+|---|---|
+| `01_preparacao` | Chegou vídeo novo: recortar o canal ou extrair um par de quadros. |
+| `02_fluxo_optico_classico` | Ter uma medida de base com OpenPIV ou Farneback, sem treinar nada. |
+| `03_redes_pre_treinadas` | Testar redes prontas. Comece pelos `calcular_velocidade_media_*` para processar todos os vídeos; os demais testam um par de quadros. |
+| `04_modelos_proprios` | Acompanhar o treino da U-Net ou da VelocityNet no Colab. |
+
+Os notebooks são registros dos experimentos: os caminhos apontam para o Drive usado na época
+e alguns foram salvos com erro. Ajuste os caminhos antes de rodar.
+
 ## Estrutura
 
 | Pasta | Conteúdo |
