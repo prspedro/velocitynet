@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+desktop.ini
+*.mp4
+dados/videos_*/*
+dados/frames/*
+!dados/*/README.md
