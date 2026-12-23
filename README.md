@@ -62,6 +62,50 @@ São vantagens esperadas, ainda não demonstradas neste projeto. Como os rótulo
 superar o PIV exige validar com medidas independentes. O OpenPIV continua sendo a opção mais simples
 quando não há dados de treino do local.
 
+## Aplicação: monitorar os canais de Belém
+
+Belém tem canais urbanos sujeitos a chuvas intensas e à influência da maré, que pode represar ou até
+inverter o escoamento. Medir continuamente o que acontece neles ajuda a entender e antecipar alagamentos.
+**O que segue é a proposta de evolução: hoje o projeto estima apenas a velocidade.**
+
+### Da velocidade à vazão
+
+Com a mesma câmera, a visão computacional também pode estimar o **nível da água** (pela linha d'água na
+parede do canal) e a **largura** da lâmina d'água. Assim:
+
+    vazão (m³/s) = velocidade média (m/s) × área da seção molhada (m²)
+
+Em um canal retangular, área = largura × profundidade. A profundidade vem do nível medido e da posição
+conhecida do fundo, que precisa ser levantada no local. A câmera vê a velocidade da superfície, em geral
+maior que a média da seção, por isso é preciso um coeficiente de correção (0,85 é um valor de partida
+comum), calibrado em cada canal.
+
+### Vantagem sobre sensores de fluxo
+
+- **Custo:** uma câmera e um computador simples tendem a custar bem menos que medidores de vazão por
+  radar ou acústicos, e uma única câmera pode fornecer velocidade, nível e largura.
+- **Menos risco de roubo e dano:** a câmera fica no alto, longe da água, enquanto sensores instalados
+  no canal ficam mais acessíveis a furto, vandalismo, lixo e entupimento. Ela ainda precisa de proteção.
+- **Manutenção e prova visual:** não há peça submersa, e as imagens mostram o que causou uma alteração,
+  como lixo acumulado ou um objeto bloqueando o canal.
+
+### Previsão de alagamentos
+
+Um histórico de nível e vazão, combinado com **previsão de chuva** e **tábua de maré**, pode alimentar um
+modelo que indique com antecedência o risco de o canal transbordar, para emitir alertas à população e à
+Defesa Civil.
+
+### Apoio a obras e manutenção
+
+O mesmo histórico mostra como cada canal se comporta. Nível alto com velocidade baixa, ou vazão menor que
+a habitual em condições parecidas de chuva e maré, sugere obstrução ou assoreamento. Isso ajuda a priorizar
+limpeza, desobstrução, alargamento ou abertura de canais, e a comparar o antes e o depois de uma obra.
+
+### O que falta para chegar lá
+
+Funcionamento à noite e sob chuva forte, medição automática de nível e largura, calibração em vários
+canais, validação com instrumentos de referência e um período longo de coleta.
+
 ## Estado do projeto: protótipo
 
 Este trabalho é uma **prova de conceito**. Foram feitas poucas medidas manuais, em um único canal e em
